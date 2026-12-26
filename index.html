@@ -21,6 +21,10 @@
 --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-24:6rem;
 --font-display:'Plus Jakarta Sans','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  .stat-float-bottom{min-width:150px;perspective:600px}
+.flipper{transition:transform .5s ease,opacity .5s ease;transform-origin:50% 50%}
+.flipper.out{transform:rotateX(90deg);opacity:0}
+@media(max-width:768px){.stat-float-bottom{display:block!important;left:8px;bottom:12px}}
 }
 [data-theme="dark"]{
 --color-bg:#130F0A;--color-surface:#1B1710;--color-surface-2:#221D15;--color-surface-offset:#1F1A12;--color-surface-dynamic:#2A2418;
@@ -234,7 +238,7 @@ main,header,footer,.mobile-nav{position:relative;z-index:2}
   <div class="hero-visual">
     <div class="photo-frame">
       <img class="hero-photo" src="sujay-profile.jpeg" alt="Portrait of Sujay Soni" width="440" height="550" fetchpriority="high">
-      <div class="stat-float stat-float-top"><div class="stat-float-num" id="mba-short">Ivey MBA</div><div class="stat-float-label" id="mba-float-label">Graduate</div></div>
+      <div class="stat-float stat-float-bottom" aria-live="off"><div class="flipper" id="flipper"><div class="stat-float-num" id="flip-num">10+</div><div class="stat-float-label" id="flip-label">Credentials</div></div></div>
       <div class="stat-float stat-float-bottom"><div class="stat-float-num" id="cred-float">12</div><div class="stat-float-label">Credentials</div></div>
     </div>
   </div>
@@ -425,7 +429,6 @@ main,header,footer,.mobile-nav{position:relative;z-index:2}
   /* ---- Dynamic MBA status ---- */
   var done=now>=MBA_DONE, convoDone=now>=CONVOCATION, cm=mon[CONVOCATION.getMonth()]+' '+CONVOCATION.getFullYear();
   $('mba-badge').textContent = done ? 'MBA Graduate \u00B7 Ivey Business School' : 'MBA Candidate \u00B7 Ivey Business School';
-  $('mba-float-label').textContent = done ? (convoDone?'Graduate':'Graduate \u00B7 Convocation '+cm) : 'Candidate';
   $('mba-year').textContent = CONVOCATION.getFullYear();
   $('mba-card-label').textContent = convoDone ? 'Ivey MBA Graduated' : 'Ivey MBA Convocation \u00B7 June';
   $('convo-line').textContent = done ? (convoDone ? 'and graduated in '+cm : 'with convocation in June '+CONVOCATION.getFullYear()) : 'expected to complete in December 2026';
@@ -434,10 +437,12 @@ main,header,footer,.mobile-nav{position:relative;z-index:2}
 
   /* ---- Dynamic counters ---- */
   var yrs=Math.round((now-CAREER_START)/31557600000); $('yrs').textContent=yrs+'+';
-  $('cred-count').textContent=C.length; $('cred-float').textContent=C.length;
+  $('cred-count').textContent=C.length; 
   var m=(now.getFullYear()-WS_START.getFullYear())*12+now.getMonth()-WS_START.getMonth();
   $('ws-tenure').textContent = m>=12 ? Math.floor(m/12)+' yr '+(m%12)+' mo' : Math.max(m,1)+' mo';
   $('yr').textContent=now.getFullYear();
+  var F=[['10+','Credentials'],['5,000+','LinkedIn Followers']],fi=0,fl=$('flipper');
+setInterval(function(){fl.classList.add('out');setTimeout(function(){fi=(fi+1)%F.length;$('flip-num').textContent=F[fi][0];$('flip-label').textContent=F[fi][1];fl.classList.remove('out')},500)},5000);
 
   /* ---- Certification list ---- */
   $('certs-list').innerHTML=C.map(function(c){return '<div class="cert-item"><span class="cert-name">'+c.n+'</span><span class="cert-meta">'+c.i+' \u00B7 '+c.d+'</span></div>'}).join('');
