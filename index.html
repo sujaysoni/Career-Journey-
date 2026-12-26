@@ -270,7 +270,7 @@ main,header,footer,.mobile-nav{position:relative;z-index:2}
       <div class="stat-card reveal"><div class="stat-card-num" id="yrs">6+</div><div class="stat-card-label">Years in Financial Services</div></div>
       <div class="stat-card reveal"><div class="stat-card-num" id="cred-count">12</div><div class="stat-card-label">Credentials &amp; Designations</div></div>
       <div class="stat-card reveal"><div class="stat-card-num">CIM&reg;</div><div class="stat-card-label">Chartered Investment Manager</div></div>
-      <div class="stat-card reveal"><div class="stat-card-num" id="mba-year">2027</div><div class="stat-card-label" id="mba-card-label">Ivey MBA Convocation</div></div>
+      <div class="stat-card reveal"><div class="stat-card-num">MBA</div><div class="stat-card-label">Ivey Business School</div></div>
     </div>
   </div>
 </section>
@@ -446,8 +446,6 @@ main,header,footer,.mobile-nav{position:relative;z-index:2}
   /* ---- Dynamic MBA status ---- */
   var done=now>=MBA_DONE, convoDone=now>=CONVOCATION, cm=mon[CONVOCATION.getMonth()]+' '+CONVOCATION.getFullYear();
   $('mba-badge').textContent = convoDone ? 'MBA Graduate \u00B7 Ivey Business School' : (done ? 'Ivey MBA \u00B7 Final Classes Dec 2026' : 'MBA Candidate \u00B7 Ivey Business School');
-  $('mba-year').textContent = CONVOCATION.getFullYear();
-  $('mba-card-label').textContent = convoDone ? 'Ivey MBA Graduated' : 'Ivey MBA Convocation \u00B7 June';
   $('convo-line').textContent = convoDone ? 'where I graduated in '+cm : (done ? 'finishing my final classes in December 2026, with convocation in June '+CONVOCATION.getFullYear() : 'expected to complete in December 2026');
   $('mba-tag').innerHTML = convoDone ? '\uD83C\uDF93 Graduate \u00B7 Convocation '+cm : (done ? '\uD83C\uDF93 Final classes Dec 2026 \u00B7 Convocation June '+CONVOCATION.getFullYear() : 'In Progress');
   document.title = 'Sujay Soni \u2014 Finance Professional & '+(convoDone?'Ivey MBA Graduate':'Ivey MBA (Final Classes Dec 2026)');
